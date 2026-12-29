@@ -4,8 +4,8 @@ Receive inbound WhatsApp messages through Meta's official Cloud API and route th
 
 Inbound webhook events are validated, normalized, and appended to local JSONL. Optional Telegram, Discord, reader, stats, and local API examples consume that file outside the core bridge.
 
-[![Release](https://img.shields.io/github/v/release/MarketingBoer/whatsapp-readonly-bridge)](https://github.com/MarketingBoer/whatsapp-readonly-bridge/releases)
-[![CI](https://github.com/MarketingBoer/whatsapp-readonly-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/MarketingBoer/whatsapp-readonly-bridge/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Mediadeboer/whatsapp-readonly-bridge)](https://github.com/Mediadeboer/whatsapp-readonly-bridge/releases)
+[![CI](https://github.com/Mediadeboer/whatsapp-readonly-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Mediadeboer/whatsapp-readonly-bridge/actions/workflows/ci.yml)
 [![GHCR](https://img.shields.io/badge/container-ghcr.io-blue)](https://github.com/MarketingBoer/whatsapp-readonly-bridge/pkgs/container/whatsapp-readonly-bridge)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -20,7 +20,7 @@ flowchart LR
 ## Quick Start
 
 ```bash
-git clone https://github.com/MarketingBoer/whatsapp-readonly-bridge.git
+git clone https://github.com/Mediadeboer/whatsapp-readonly-bridge.git
 cd whatsapp-readonly-bridge
 cp .env.example .env
 chmod 0600 .env

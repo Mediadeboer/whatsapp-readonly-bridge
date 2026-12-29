@@ -2,7 +2,7 @@ FROM python:3.12.14-alpine3.24@sha256:3b80023c96c186093365774a00db452bfc63547631
 
 ARG VCS_REF=unknown
 
-LABEL org.opencontainers.image.source="https://github.com/MarketingBoer/whatsapp-readonly-bridge" \
+LABEL org.opencontainers.image.source="https://github.com/Mediadeboer/whatsapp-readonly-bridge" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.description="Inbound-only WhatsApp Cloud API webhook receiver with local JSONL storage" \
       org.opencontainers.image.title="whatsapp-readonly-bridge" \

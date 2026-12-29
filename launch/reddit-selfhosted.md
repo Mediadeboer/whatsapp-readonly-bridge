@@ -14,6 +14,6 @@ It validates Meta signatures, writes a local JSONL inbox, and ships with Docker 
 
 This is not a shared inbox or campaign platform. It is meant as a local ingress component for people who want their own scripts, dashboards, or automations to consume WhatsApp inbound messages from a file.
 
-Repo: https://github.com/MarketingBoer/whatsapp-readonly-bridge
+Repo: https://github.com/Mediadeboer/whatsapp-readonly-bridge
 
 I am the author. Feedback on deployment defaults and the JSONL schema would be useful.
