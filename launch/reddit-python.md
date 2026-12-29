@@ -12,6 +12,6 @@ I made a small stdlib Python webhook receiver for inbound WhatsApp Cloud API eve
 
 The interesting parts are intentionally plain: raw-body HMAC validation before JSON parsing, defensive normalization into a stable JSONL schema, fsync-backed append with retry deduplication for one local writer, and import-safe boundaries for unit tests.
 
-Repo: https://github.com/MarketingBoer/whatsapp-readonly-bridge
+Repo: https://github.com/Mediadeboer/whatsapp-readonly-bridge
 
 I would appreciate review of the parsing/storage boundaries and whether the failure modes are idiomatic enough for a small stdlib service.

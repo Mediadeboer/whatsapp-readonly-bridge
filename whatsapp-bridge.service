@@ -1,6 +1,6 @@
 [Unit]
 Description=WhatsApp Readonly Bridge
-Documentation=https://github.com/MarketingBoer/whatsapp-readonly-bridge
+Documentation=https://github.com/Mediadeboer/whatsapp-readonly-bridge
 After=network-online.target
 Wants=network-online.target
 
