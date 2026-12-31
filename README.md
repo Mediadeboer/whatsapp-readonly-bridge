@@ -40,7 +40,7 @@ Set both required values before startup:
 
 Neither value is a WhatsApp access token.
 
-Pull the published image directly (version 1.0.5, available without signing in):
+Pull the published image directly (version 1.0.5, available without signing in). Version 1.0.5 is functionally equivalent to 1.0.6; these instructions keep using this public image until the organization's image is made public.
 
 ```bash
 docker pull ghcr.io/marketingboer/whatsapp-readonly-bridge:1.0.5
