@@ -42,18 +42,18 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Metadata
+      - name: Metadata (Mediadeboer org)
         id: meta
         # docker/metadata-action v6.2.0
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302
         with:
-          images: ghcr.io/marketingboer/whatsapp-readonly-bridge
+          images: ghcr.io/mediadeboer/whatsapp-readonly-bridge
           tags: |
             type=raw,value=latest
             type=semver,pattern={{major}}
             type=semver,pattern={{major}}.{{minor}}
             type=semver,pattern={{version}}
-      - name: Build and push
+      - name: Build and push (ghcr.io/mediadeboer)
         id: build
         # docker/build-push-action v7.3.0
         uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a
@@ -69,16 +69,42 @@ jobs:
           provenance: mode=max
           build-args: |
             VCS_REF=${{ github.sha }}
+      - name: Metadata (legacy ghcr.io/marketingboer mirror)
+        id: meta_legacy
+        # docker/metadata-action v6.2.0
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302
+        with:
+          images: ghcr.io/marketingboer/whatsapp-readonly-bridge
+          tags: |
+            type=raw,value=latest
+            type=semver,pattern={{major}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{version}}
+      - name: Build and push legacy mirror (best-effort)
+        continue-on-error: true
+        # docker/build-push-action v7.3.0
+        uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta_legacy.outputs.tags }}
+          labels: ${{ steps.meta_legacy.outputs.labels }}
+          cache-from: type=gha
+          sbom: true
+          provenance: mode=max
+          build-args: |
+            VCS_REF=${{ github.sha }}
       - name: Verify published platforms
         run: |
           set -euo pipefail
           echo "${{ secrets.GITHUB_TOKEN }}" \
             | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           if ! echo "${{ secrets.GITHUB_TOKEN }}" \
-              | docker login ghcr.io -u "${GITHUB_REPOSITORY_OWNER}" --password-stdin; then
+              | docker login ghcr.io -u "${{ github.repository_owner }}" --password-stdin; then
             echo "WARN: login for repository owner token principal not accepted; continuing with actor credentials." >&2
           fi
-          
+
           repo_owner="$(echo "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')"
           base_image="ghcr.io/${repo_owner}/whatsapp-readonly-bridge"
           semver_tag="${GITHUB_REF_NAME#v}"

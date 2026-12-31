@@ -17,6 +17,10 @@ flowchart LR
   C --> D[JSONL / your tools]
 ```
 
+![Inbound JSONL reader, stats, and test demo using demo data](docs/demo.png)
+
+*Terminal output from `stats.py`, `reader.py`, and the unit test suite using synthetic demo data.*
+
 ## Quick Start
 
 ```bash
@@ -39,7 +43,7 @@ Neither value is a WhatsApp access token.
 Pull the published image directly:
 
 ```bash
-docker pull ghcr.io/marketingboer/whatsapp-readonly-bridge:latest
+docker pull ghcr.io/mediadeboer/whatsapp-readonly-bridge:latest
 ```
 
 For local image builds:
@@ -87,7 +91,7 @@ python3 bridge.py
 
 ## Docker
 
-`docker-compose.yml` uses `ghcr.io/marketingboer/whatsapp-readonly-bridge:latest`, binds to `127.0.0.1:3100` by default, requires both secrets, and stores data in a named `/data` volume.
+`docker-compose.yml` uses `ghcr.io/mediadeboer/whatsapp-readonly-bridge:latest`, binds to `127.0.0.1:3100` by default, requires both secrets, and stores data in a named `/data` volume.
 
 ## systemd
 
@@ -176,3 +180,12 @@ Report private issues according to [SECURITY.md](SECURITY.md). Do not put real s
 ## License
 
 [MIT](LICENSE)
+
+## Support and Related Projects
+
+If this project is useful to you, consider giving it a star on GitHub — it helps others discover read-only, self-hosted WhatsApp Cloud API tooling.
+
+Other open-source projects from [Mediadeboer](https://github.com/Mediadeboer):
+
+- [hermes-antigravity-free-agents](https://github.com/Mediadeboer/hermes-antigravity-free-agents) — Second opinions for Hermes Agent via Google Antigravity (AGY CLI) with native login and quota checks.
+- [hermes-telegram-task-manager](https://github.com/Mediadeboer/hermes-telegram-task-manager) — Self-hosted Telegram Mini App and JSON SQLite CLI for personal task management.
