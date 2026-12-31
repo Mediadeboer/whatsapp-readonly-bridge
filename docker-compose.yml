@@ -1,6 +1,6 @@
 services:
   bridge:
-    image: ${WA_IMAGE:-ghcr.io/marketingboer/whatsapp-readonly-bridge:latest}
+    image: ${WA_IMAGE:-ghcr.io/marketingboer/whatsapp-readonly-bridge:1.0.5}
     init: true
     restart: unless-stopped
     stop_grace_period: 20s

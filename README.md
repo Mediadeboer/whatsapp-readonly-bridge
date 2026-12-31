@@ -6,7 +6,7 @@ Inbound webhook events are validated, normalized, and appended to local JSONL. O
 
 [![Release](https://img.shields.io/github/v/release/Mediadeboer/whatsapp-readonly-bridge)](https://github.com/Mediadeboer/whatsapp-readonly-bridge/releases)
 [![CI](https://github.com/Mediadeboer/whatsapp-readonly-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Mediadeboer/whatsapp-readonly-bridge/actions/workflows/ci.yml)
-[![GHCR](https://img.shields.io/badge/container-ghcr.io-blue)](https://github.com/MarketingBoer/whatsapp-readonly-bridge/pkgs/container/whatsapp-readonly-bridge)
+[![GHCR](https://img.shields.io/badge/container-ghcr.io%20marketingboer%201.0.5-blue)](https://github.com/MarketingBoer/whatsapp-readonly-bridge/pkgs/container/whatsapp-readonly-bridge)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -40,10 +40,10 @@ Set both required values before startup:
 
 Neither value is a WhatsApp access token.
 
-Pull the published image directly:
+Pull the published image directly (version 1.0.5, available without signing in):
 
 ```bash
-docker pull ghcr.io/mediadeboer/whatsapp-readonly-bridge:latest
+docker pull ghcr.io/marketingboer/whatsapp-readonly-bridge:1.0.5
 ```
 
 For local image builds:
@@ -91,7 +91,7 @@ python3 bridge.py
 
 ## Docker
 
-`docker-compose.yml` uses `ghcr.io/mediadeboer/whatsapp-readonly-bridge:latest`, binds to `127.0.0.1:3100` by default, requires both secrets, and stores data in a named `/data` volume.
+`docker-compose.yml` uses `ghcr.io/marketingboer/whatsapp-readonly-bridge:1.0.5`, binds to `127.0.0.1:3100` by default, requires both secrets, and stores data in a named `/data` volume.
 
 ## systemd
 

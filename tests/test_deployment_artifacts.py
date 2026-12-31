@@ -37,7 +37,7 @@ class RuntimeArtifactTests(unittest.TestCase):
 
     def test_compose_and_systemd_contracts(self):
         compose = (ROOT / "docker-compose.yml").read_text(encoding="utf-8")
-        self.assertIn("ghcr.io/marketingboer/whatsapp-readonly-bridge:latest", compose)
+        self.assertIn("ghcr.io/marketingboer/whatsapp-readonly-bridge:1.0.5", compose)
         self.assertIn("${WA_VERIFY_TOKEN:?WA_VERIFY_TOKEN is required}", compose)
         self.assertIn("${WA_APP_SECRET:?WA_APP_SECRET is required}", compose)
         self.assertIn("${WA_HOST:-127.0.0.1}:${WA_HOST_PORT:-3100}:3100", compose)
